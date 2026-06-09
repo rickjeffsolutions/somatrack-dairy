@@ -1,0 +1,66 @@
+# somatrack-dairy requirements
+# last updated: who knows. probably 2am on a tuesday. - Remi
+# NOTE: if you're touching this file, run pip install -r requirements.txt FIRST
+# and don't just assume your venv is fine. it's never fine. ask Priya.
+
+# --- core web / api ---
+flask==3.0.3
+flask-sqlalchemy==3.1.1
+flask-login==0.6.3
+flask-cors==4.0.1
+gunicorn==22.0.0
+requests==2.32.3
+python-dotenv==1.0.1
+
+# --- database ---
+psycopg2-binary==2.9.9
+sqlalchemy==2.0.30
+alembic==1.13.1
+redis==5.0.6
+
+# --- celery / task queue (milking schedule alerts etc) ---
+celery==5.4.0
+kombu==5.3.5
+# TODO: switch to rabbitmq backend, redis keeps dying on us - CR-2291
+
+# --- sms/notifications (Fatima handles this, don't touch) ---
+twilio==9.2.0
+
+# --- data science stuff (DO NOT REMOVE even if "unused") ---
+# pls don't ask. it's for the somatic cell predictor we never finished. JIRA-8827
+tensorflow==2.17.0
+torch==2.3.1
+torchvision==0.18.1
+pandas==2.2.2
+numpy==1.26.4
+scikit-learn==1.5.0
+# scipy parce que peut-être un jour
+scipy==1.13.1
+
+# --- parsing / validation ---
+pydantic==2.7.4
+python-dateutil==2.9.0
+pytz==2024.1
+marshmallow==3.21.3
+
+# --- reporting (the PDF exports no one asked for but the co-op requires) ---
+reportlab==4.2.0
+openpyxl==3.1.4
+# xlrd still needed for legacy stuff from before the migration, blocked since March 14
+xlrd==2.0.1
+
+# --- dev / testing ---
+pytest==8.2.2
+pytest-flask==1.3.0
+factory-boy==3.3.1
+# black и isort только локально, не в prod
+black==24.4.2
+isort==5.13.2
+mypy==1.10.0
+
+# -- misc --
+click==8.1.7
+humanize==4.9.0
+arrow==1.3.0
+# why is this here
+six==1.16.0

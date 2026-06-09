@@ -1,0 +1,149 @@
+# somatrack-dairy .gitignore
+# last touched 2024-11-03 -- messed something up with the sensor cache and
+# accidentally committed 400mb of raw SCC readings to main. Riku was NOT happy.
+# this file is now law.
+
+# === python ===
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.whl
+MANIFEST
+
+# venv hell
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.virtualenv/
+
+# === node (dashboard ui lives here) ===
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.npm/
+.yarn/integrity
+
+# === secrets — DO NOT COMMIT, FATIMA I MEAN IT ===
+.env
+.env.*
+!.env.example
+secrets.json
+secrets.yaml
+config.local.*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials/
+auth_tokens/
+# TODO: move the twilio creds out of config_prod.py before the state audit (#441)
+# twilio_auth = "TW_SK_9c2f1d8a0b3e7f4c6d5e9a1b2c8f3d7e4a6b"  # still here lmao
+
+# === sensor + hardware cache ===
+sensor_cache/
+scc_raw/
+*.scc
+*.raw_counts
+*.milklog
+somatic_dump_*.bin
+herd_snapshot_*.bin
+tank_readings/
+parlor_logs/
+# these can get HUGE. kallio farm's T3 sensor dumps 2gb/week if the buffer isn't flushed
+# see issue CR-2291 -- still not fixed btw
+
+# === generated PDF compliance paperwork ===
+reports/generated/
+*.report.pdf
+*.compliance_pdf
+bulk_tank_cert_*.pdf
+state_submission_*.pdf
+grade_A_packet_*.pdf
+pasteurization_log_*.pdf
+# the PDF generator runs at 4:45am before morning milking -- do not gitignore the templates
+!reports/templates/
+
+# === database / local state ===
+*.db
+*.sqlite
+*.sqlite3
+somatrack.db-shm
+somatrack.db-wal
+migrations/dev_*.sql
+herd_registry_local/
+
+# === testing garbage ===
+.coverage
+htmlcov/
+.tox/
+.pytest_cache/
+*.cover
+coverage.xml
+nosetests.xml
+test_output/
+fixtures/live/
+
+# === editor nonsense ===
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+# Riku uses emacs for some reason so:
+\#*\#
+/.emacs.desktop
+*.elc
+
+# === logs ===
+logs/
+*.log
+*.log.*
+nohup.out
+celery_worker.log
+# the overnight SCC alert logs go here too
+scc_alerts_*.log
+tank_alarm_*.log
+
+# === ML model cache (experimental SCC predictor, work in progress since march) ===
+models/checkpoints/
+*.ckpt
+*.pt
+*.h5
+model_cache/
+# TODO: ask Dmitri if the torch model weights should be in LFS instead
+# currently 1.1gb sitting untracked on my laptop, sehr problematisch
+
+# === misc ===
+.cache/
+tmp/
+temp/
+scratch/
+*.tmp
+*.bak
+*.orig
+*.rej
+dist-info/
+.hypothesis/
+# 不要问 -- legacy state sync dir, will clean up "soon"
+legacy_sync/
